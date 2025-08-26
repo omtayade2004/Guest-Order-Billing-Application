@@ -1,0 +1,76 @@
+def display_menu():
+    print("|------MENU------|")
+    print("| 1.Samosa 30/-  |")
+    print("| 2.Dosa   50/-  |")
+    print("| 3.Tea    10/-  |")
+    print("| 0.Exit   >>>>  |")
+    print("|-----Thanks-----|")
+
+def order_item(item_name, price, total):
+    print(f"|Wow! It's a Nice Choice |")
+    print(f"|Your Choice: {item_name} {price}/-|")
+    while True:
+        try:
+            plates = int(input("<<Enter the Quantity:"))
+            if plates >= 0:
+                break
+
+
+            else:
+                print("Please enter a non-negative quantity.")
+        except ValueError:
+            print("Invalid input. Please enter a number.")
+    total += plates * price
+    print(f"<<Your total is {total}")
+    return total
+
+def main():
+    total = 0
+    while True:
+        display_menu()
+        while True:
+            try:
+                choice = int(input("\n<<<Enter your Choice:"))
+                if choice >= 0 and choice <= 3:
+                    break
+                else:
+                    print("|The Choice is Not Valid|")
+                    print("|<<<<Please Choose Again|")
+            except ValueError:
+                print("Invalid input. Please enter a number.")
+
+        if choice == 1:
+            total = order_item("Samosa", 30, total)
+        elif choice == 2:
+            total = order_item("Dosa", 50, total)
+        elif choice == 3:
+            total = order_item("Tea", 10, total)
+        elif choice == 0:
+            print(f"|Your Overall Total is {total} |")
+            bill_to_pay = 0
+            while total > 0:
+                try:
+                    bill_to_pay = int(input("Please Enter Payment Amount (or 0 to cancel): "))
+                    if bill_to_pay == 0:
+                        print("Payment Canceled")
+                        break
+                    elif bill_to_pay > 0:
+                        if bill_to_pay >= total:
+                            print("\n<<Thank You for Paying the Bill!!!>>")
+                            if bill_to_pay > total:
+                                print(f"Your Change:{bill_to_pay - total}")
+                            total = 0
+                        else:
+                            print("Payment is Insufficient")
+                            print(f"Pay the Remaining Amount:{total - bill_to_pay}")
+                            total -= bill_to_pay
+                    else:
+                         print("Invalid payment amount. Please enter a positive amount or 0 to cancel.")
+                except ValueError:
+                    print("Invalid input. Please enter a number.")
+            if total == 0:
+                print("|<Thank You Visit Again>|")
+                break
+
+if __name__ == "__main__":
+    main()
